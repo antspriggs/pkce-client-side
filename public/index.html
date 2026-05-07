@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ID.me PKCE Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── Header ──────────────────────────────────────────────────────────── -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="logo-area">
+          <span class="logo-badge">ID.me</span>
+          <span class="app-title">OAuth PKCE Demo</span>
+          <span class="app-subtitle">Single-page application flow</span>
+        </div>
+        <div class="header-right">
+          <span class="env-label">Environment: <strong id="env-label">Sandbox</strong></span>
+          <div class="env-toggle">
+            <button class="env-btn active" data-env="sandbox">Sandbox</button>
+            <button class="env-btn" data-env="production">Production</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── Step indicator ──────────────────────────────────────────────────── -->
+    <nav class="flow-steps" aria-label="Flow steps">
+      <div class="steps-inner">
+        <div class="step-item active" id="step-1">
+          <div class="step-circle">1</div>
+          <span class="step-label">Configure</span>
+        </div>
+        <div class="step-connector" id="conn-1"></div>
+        <div class="step-item" id="step-2">
+          <div class="step-circle">2</div>
+          <span class="step-label">Authorize</span>
+        </div>
+        <div class="step-connector" id="conn-2"></div>
+        <div class="step-item" id="step-3">
+          <div class="step-circle">3</div>
+          <span class="step-label">Exchange</span>
+        </div>
+        <div class="step-connector" id="conn-3"></div>
+        <div class="step-item" id="step-4">
+          <div class="step-circle">4</div>
+          <span class="step-label">Profile</span>
+        </div>
+        <div class="step-connector" id="conn-4"></div>
+        <div class="step-item" id="step-5">
+          <div class="step-circle">5</div>
+          <span class="step-label">Decode</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ── Main content ─────────────────────────────────────────────────────── -->
+    <main class="content-area">
+      <div id="main-panel"></div>
+
+      <aside id="inspector-panel">
+        <div class="inspector-card">
+          <div class="inspector-header">
+            <div class="inspector-dots">
+              <div class="dot dot-red"></div>
+              <div class="dot dot-yellow"></div>
+              <div class="dot dot-green"></div>
+            </div>
+            <span class="inspector-title">HTTP Inspector</span>
+          </div>
+          <div class="inspector-body" id="inspector-content">
+            <p class="inspector-empty">Complete each step to see HTTP details here.</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+  </div>
+
+  <script src="pkce.js"></script>
+  <script src="idme.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
